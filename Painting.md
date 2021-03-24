@@ -18,8 +18,9 @@ public static void Main()
 ## Basic drawing methods
 
 ### Draw()
-Draw is a private method which has two unsigned 16bit integers (short) parameters; posX and posY.
-Draw prints the brush character at the screen position of posX and posY.
+Draw is a private method which has two unsigned 16-bit integers (short) parameters; posX and posY.
+Draw prints the brush character at the screen position of posX and posY. This also has the effect of changing the cursor's position.
+
 This method can only be used from within the Painting class as it does no window bound checks nor negative value checks, so use it carefully.
 If you plan contributing to ConsolePaint and if you have to use the Draw method, you will be expected to write code which handles these aforementioned checks.
 
@@ -30,4 +31,21 @@ def myDef(x as short, y as short):
         Draw(x, y)
 ```
 ### DrawCell()
+DrawCell is a public method which has two unsigned 16-bit integers (short) parameters and one ConsoleColor; posX, posY and color.
+It prints a single brush character at the given X and Y position with the provided colour. The method makes a backup the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will be changed position.
 
+DrawCell will crash the program in these cases:
+* If either posX or posY are negative values, the method will throw a NegativeCoordinateException.
+* If either posX or posY are greater than Console.WindowWidth or Console.WindowHeight, the method will throw a OutOfWindowBoundsException.
+
+Here is an example using DrawCell in C#
+```cs
+using ConsolePaint;
+
+public static void Main()
+{
+    // This will print a red █ at (x: 12; y: 4) on the screen and the cursor's Left value will increase to 13.
+    Painting.DrawCell(12, 4, ConsoleColor.Red);
+}
+```
+### DrawHorizontalLine
