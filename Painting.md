@@ -31,7 +31,7 @@ def myDef(x as short, y as short):
         Draw(x, y)
 ```
 ### DrawCell()
-DrawCell is a public method which has two unsigned 16-bit integers (short) parameters and one ConsoleColor; posX, posY and color.
+DrawCell is a public method which has two unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY and color.
 It prints a single brush character at the given X and Y position with the provided colour. The method makes a backup the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will be changed position.
 
 DrawCell will crash the program in these cases:
@@ -48,4 +48,5 @@ public static void Main()
     Painting.DrawCell(12, 4, ConsoleColor.Red);
 }
 ```
-### DrawHorizontalLine
+### DrawHorizontalLine()
+DrawHorizontalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color.
