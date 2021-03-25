@@ -69,7 +69,7 @@ using ConsolePaint;
 public static void Main()
 {
     /* 
-        This will print 5 dark blue █ at (x: 12; y: 0) on the screen 
+        This will print 5 dark blue █ at (x: 10; y: 0) on the screen 
         and the cursor's Left value will increase to 15. 
     */
     Painting.DrawHorizontalLine(10, 0, 5, ConsoleColor.DarkBlue);
