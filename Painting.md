@@ -2,6 +2,25 @@
 Painting is a static class which offers several basic drawing functions as well as a few advanced ones. 
 This class is not very useful to a programmer looking for mostly prebaked stuff, however most of the functions in the library depend on this class; it is the foundation upon which the rest of the library stands.
 
+* [Brush](#brush)
+* [Basic Drawing Methods](#basic-drawing-methods)
+  1. [DrawCell()](#drawcell)
+  2. [DrawHorizontalLine()](#drawhorizontalline)
+  3. [DrawVerticalLine()](#drawverticalline)
+  4. [DrawDiagonalLine()](#drawdiagonalline)
+  5. [DrawSpinningAnimation()](#drawspinninganimation)
+* [Advanced Drawing Methods](#advanced-drawing-methods)
+  1. [DrawImage()](#drawimage)
+  2. [DrawDarkImage()](#drawdarkimage)
+  3. [MakeMonochrome()](#makemonochrome)
+  4. [MakeDuochrome()](#makeduochrome)
+  5. [MakeComposite()](#makecomposite)
+* [Methods for Project Contributors](#methods-for-project-contributors)
+  1. [Draw()](#draw)
+  2. [DrawImage()](#private-drawimage)
+  3. [DrawLine()](#drawline)
+  4. [MakeImage()](#makeimage)
+
 ## Brush
 The brush is a public char field which can be modified freely. That char is what will be printed on the screen when you call the basic drawing methods and the ones which use them. It's initial value is the block character '█'.
 
@@ -15,21 +34,8 @@ public static void Main()
     Painting.brush = 'a';
 }
 ```
-## Basic drawing methods
+## Basic Drawing Methods
 
-### Draw()
-Draw is a private method which has two unsigned 16-bit integers (short) parameters; posX and posY.
-Draw prints the brush character at the screen position of posX and posY. This also has the effect of changing the cursor's position.
-
-This method can only be used from within the Painting class as it does no window bound checks nor negative value checks, so use it carefully.
-If you plan contributing to ConsolePaint and if you have to use the Draw method, you will be expected to write code which handles these aforementioned checks.
-
-Example code:
-```boo
-def myDef(x as short, y as short):
-    if x < Console.WindowWidth and x > -1 and y < Console.WindowHeight and y > -1:
-        Draw(x, y)
-```
 ### DrawCell()
 DrawCell is a public method which has two unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY and color.
 It prints a single brush character at the given X and Y position with the provided colour. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
@@ -68,4 +74,20 @@ public static void Main()
     */
     Painting.DrawHorizontalLine(10, 0, 5, ConsoleColor.DarkBlue);
 }
+```
+
+## Methods for Project Contributors
+
+### Draw()
+Draw is a private method which has two unsigned 16-bit integers (short) parameters; posX and posY.
+Draw prints the brush character at the screen position of posX and posY. This also has the effect of changing the cursor's position.
+
+This method can only be used from within the Painting class as it does no window bound checks nor negative value checks, so use it carefully.
+If you plan contributing to ConsolePaint and if you have to use the Draw method, you will be expected to write code which handles these aforementioned checks.
+
+Example code:
+```boo
+def myDef(x as short, y as short):
+    if x < Console.WindowWidth and x > -1 and y < Console.WindowHeight and y > -1:
+        Draw(x, y)
 ```
