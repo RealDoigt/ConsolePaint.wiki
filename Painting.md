@@ -32,11 +32,11 @@ def myDef(x as short, y as short):
 ```
 ### DrawCell()
 DrawCell is a public method which has two unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY and color.
-It prints a single brush character at the given X and Y position with the provided colour. The method makes a backup the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will be changed position.
+It prints a single brush character at the given X and Y position with the provided colour. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
 
 DrawCell will crash the program in these cases:
 * If either posX or posY are negative values, the method will throw a NegativeCoordinateException.
-* If either posX or posY are greater than Console.WindowWidth or Console.WindowHeight, the method will throw a OutOfWindowBoundsException.
+* If either posX or posY are greater than Console.WindowWidth or Console.WindowHeight respectively, the method will throw a OutOfWindowBoundsException.
 
 Here is an example using DrawCell in C#
 ```cs
@@ -49,4 +49,20 @@ public static void Main()
 }
 ```
 ### DrawHorizontalLine()
-DrawHorizontalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color.
+DrawHorizontalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color. The method will print a horizontal line of brush characters to the right of the position (posX, posY). The length and color of the line are determined by the length and color parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
+
+DrawHorizontalLine will crash the program in these cases:
+* If the length is a negative value, the method will throw a NegativeLengthException.
+* If either posX or posY are negative values, the method will throw a NegativeCoordinateException.
+* If either posX + length or posY are greater than Console.WindowWidth or Console.WindowHeight respectively, the method will throw a OutOfWindowBoundsException.
+
+Here is an example using DrawHorizontalLine in C#
+```cs
+using ConsolePaint;
+
+public static void Main()
+{
+    // This will print 5 dark blue █ at (x: 12; y: 0) on the screen and the cursor's Left value will increase to 15.
+    Painting.DrawHorizontalLine(10, 0, 5, ConsoleColor.DarkBlue);
+}
+```
