@@ -1,9 +1,13 @@
 # IColorText
 IColorText is an interface for coloured console text. Currently, it is inherited by [ColorChar](https://github.com/RealDoigt/ConsolePaint/wiki/ColorChar) and [ColorString](https://github.com/RealDoigt/ConsolePaint/wiki/ColorString).
 
-### Methods
+* [Methods](#methods)
+  1. [Write()](#write)
+  2. [WriteLine()](#writeline)
 
-## Write()
+## Methods
+
+### Write()
 
 This method is expected to write the text content of the child class or struct to the console. It is the case for both ColorChar and ColorString. 
 
@@ -31,7 +35,7 @@ public static void Main()
 }
 ```
 
-## WriteLine()
+### WriteLine()
 
 
 This method is expected to write the text content of the child class or struct to the console, then it should terminate the current line. It is the case for both ColorChar and ColorString.
