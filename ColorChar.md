@@ -10,7 +10,7 @@ ColorChar is a struct which is basically a combination of a char and ConsoleColo
   2. [Write()](#write)
   3. [WriteLine()](#writeline)
   4. [ToString()](#tostring)
-* Static Methods
+* [Static Methods](#static-methods)
   1. [Write()](#static-write)
   2. [WriteLine()](#static-writeline)
   3. [ToColorString()](#tocolorstring)
