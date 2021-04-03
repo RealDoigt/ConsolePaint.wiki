@@ -54,6 +54,8 @@ public static void Main()
     Painting.DrawCell(12, 4, ConsoleColor.Red);
 }
 ```
+![](https://i.imgur.com/ntFo9ok.png)
+
 ### DrawHorizontalLine()
 DrawHorizontalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color. The method will print a horizontal line of brush characters to the right of the position (posX, posY). The length and color of the line are determined by the length and color parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
 
@@ -75,6 +77,8 @@ public static void Main()
     Painting.DrawHorizontalLine(10, 0, 5, ConsoleColor.DarkBlue);
 }
 ```
+![](https://i.imgur.com/mk41XNk.png)
+
 ### DrawVerticalLine()
 DrawVerticalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color. The method will print a vertical line of brush characters down from the position (posX, posY). The length and color of the line are determined by the length and color parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
 
@@ -96,6 +100,8 @@ public static void Main()
     Painting.DrawVerticalLine(10, 0, 5, ConsoleColor.DarkBlue);
 }
 ```
+![](https://i.imgur.com/WaAimWg.png)
+
 ### DrawDiagonalLine()
 ## Methods for Project Contributors
 
