@@ -58,7 +58,7 @@ public static void Main()
     };
 
     foreach (var colouredText in myColourfulArr)
-        colouredText.Write();
+        colouredText.WriteLine();
 
     /* 
         This will print a rainbow hello world on several lines:
