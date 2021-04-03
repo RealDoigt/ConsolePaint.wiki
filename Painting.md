@@ -22,9 +22,9 @@ This class is not very useful to a programmer looking for mostly prebaked stuff,
   4. [MakeImage()](#makeimage)
 
 ## Brush
-The brush is a public char field which can be modified freely. That char is what will be printed on the screen when you call the basic drawing methods and the ones which use them. It's initial value is the block character '█'.
+`brush` is a public char field which can be modified freely. That char is what will be printed on the screen when you call the basic drawing methods and the ones which use them. It's initial value is the block character '█'.
 
-Here is an example of accessing the brush in C#
+Here is an example of accessing `brush` in C#:
 ```cs
 using ConsolePaint;
 
@@ -37,14 +37,14 @@ public static void Main()
 ## Basic Drawing Methods
 
 ### DrawCell()
-DrawCell is a public method which has two unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY and color.
-It prints a single brush character at the given X and Y position with the provided colour. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
+`DrawCell` is a public method which has two unsigned 16-bit integers (short) and one ConsoleColor as parameters; `posX`, `posY` and `color`.
+It prints a single `brush` character at the given X and Y position with the provided colour. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
 
-DrawCell will crash the program in these cases:
-* If either posX or posY are negative values, the method will throw a NegativeCoordinateException.
-* If either posX or posY are greater than Console.WindowWidth or Console.WindowHeight respectively, the method will throw a OutOfWindowBoundsException.
+`DrawCell` will crash the program in these cases:
+* If either `posX` or `posY` are negative values, the method will throw a `NegativeCoordinateException`.
+* If either `posX` or `posY` are greater than `Console.WindowWidth` or `Console.WindowHeight` respectively, the method will throw an `OutOfWindowBoundsException`.
 
-Here is an example using DrawCell in C#
+Here is an example of using `DrawCell` in C#:
 ```cs
 using ConsolePaint;
 
@@ -57,14 +57,14 @@ public static void Main()
 ![](https://i.imgur.com/ntFo9ok.png)
 
 ### DrawHorizontalLine()
-DrawHorizontalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color. The method will print a horizontal line of brush characters to the right of the position (posX, posY). The length and color of the line are determined by the length and color parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
+`DrawHorizontalLine` is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; `posX`, `posY`, `length` and `color`. The method will print a horizontal line of `brush` characters to the right of the position (`posX`, `posY`). The length and colour of the line are determined by the `length` and `color` parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
 
-DrawHorizontalLine will crash the program in these cases:
-* If the length is a negative value, the method will throw a NegativeLengthException.
-* If either posX or posY are negative values, the method will throw a NegativeCoordinateException.
-* If either posX + length or posY are greater than Console.WindowWidth or Console.WindowHeight respectively, the method will throw a OutOfWindowBoundsException.
+`DrawHorizontalLine` will crash the program in these cases:
+* If `length` is a negative value, the method will throw a `NegativeLengthException`.
+* If either `posX` or `posY` are negative values, the method will throw a `NegativeCoordinateException`.
+* If either `posX` + `length` or `posY` are greater than `Console.WindowWidth` or `Console.WindowHeight` respectively, the method will throw an `OutOfWindowBoundsException`.
 
-Here is an example using DrawHorizontalLine in C#
+Here is an example of using `DrawHorizontalLine` in C#:
 ```cs
 using ConsolePaint;
 
@@ -80,14 +80,14 @@ public static void Main()
 ![](https://i.imgur.com/mk41XNk.png)
 
 ### DrawVerticalLine()
-DrawVerticalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color. The method will print a vertical line of brush characters down from the position (posX, posY). The length and color of the line are determined by the length and color parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
+`DrawVerticalLine` is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; `posX`, `posY`, `length` and `color`. The method will print a vertical line of `brush` characters down from the position (`posX`, `posY`). The length and colour of the line are determined by the `length` and `color` parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
 
-DrawVerticalLine will crash the program in these cases:
-* If the length is a negative value, the method will throw a NegativeLengthException.
-* If either posX or posY are negative values, the method will throw a NegativeCoordinateException.
-* If either posY + length or posX are greater than Console.WindowHeight or Console.WindowWidth respectively, the method will throw a OutOfWindowBoundsException.
+`DrawVerticalLine` will crash the program in these cases:
+* If `length` is a negative value, the method will throw a `NegativeLengthException`.
+* If either `posX` or `posY` are negative values, the method will throw a `NegativeCoordinateException`.
+* If either `posY` + `length` or `posX` are greater than `Console.WindowHeight` or `Console.WindowWidth` respectively, the method will throw an `OutOfWindowBoundsException`.
 
-Here is an example using DrawHorizontalLine in C#
+Here is an example of using ``DrawHorizontalLine`` in C#:
 ```cs
 using ConsolePaint;
 
@@ -103,14 +103,42 @@ public static void Main()
 ![](https://i.imgur.com/WaAimWg.png)
 
 ### DrawDiagonalLine()
+`DrawDiagonalLine` is a public method which has three unsigned 16-bit integers (short), one ConsoleColor and one signed 8-bit integer (sbyte) as parameters; `posX`, `posY`, `length`, `color` and `angle`. The method will print a diagonal line of `brush` characters to the right of the position (`posX`, `posY`). It then either goes up if `angle` is negative or down if `angle` is positive. Do note that `angle` here is not a real unit of anything; It is arbitrarily called an angle, but it actually works as a multiplier. The length and colour of the line are determined by the `length` and `color` parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
+
+`DrawDiagonalLine` will crash the program in these cases:
+* If the absolute value of `angle` is not 1, the method will throw an `InvalidAngleException`.
+* If `length` is a negative value, the method will throw a `NegativeLengthException`.
+* If either `posX` or `posY` are negative values, the method will throw a `NegativeCoordinateException`.
+* If the final character of the line would be out of the console boundary, the method will throw an `OutOfWindowBoundsException`.
+
+Here is an example of using `DrawDiagonalLine` in C#:
+```cs
+using ConsolePaint;
+
+public static void Main()
+{
+    const byte X = 5, Y = 10, LENGTH = 5;
+			
+    // these ones go up
+    Painting.DrawDiagonalLine(X, Y, LENGTH, ConsoleColor.Green, -1);
+    Painting.DrawDiagonalLine(X + LENGTH, Y + LENGTH, LENGTH, ConsoleColor.Green, -1);
+			
+    // these ones go down
+    Painting.DrawDiagonalLine(X, Y + 1, LENGTH, ConsoleColor.DarkGreen, 1);
+    Painting.DrawDiagonalLine(X + LENGTH, Y - LENGTH + 1, LENGTH, ConsoleColor.DarkGreen, 1);
+			
+    // The lines give shape to a diamond/lozenge
+}
+```
+
 ## Methods for Project Contributors
 
 ### Draw()
-Draw is a private method which has two unsigned 16-bit integers (short) parameters; posX and posY.
-Draw prints the brush character at the screen position of posX and posY. This also has the effect of changing the cursor's position.
+`Draw` is a private method which has two unsigned 16-bit integers (short) parameters; `posX` and `posY`.
+`Draw` prints the `brush` character at the screen position of `posX` and `posY`. This also has the effect of changing the cursor's position.
 
-This method can only be used from within the Painting class as it does no window bound checks nor negative value checks, so use it carefully.
-If you plan contributing to ConsolePaint and if you have to use the Draw method, you will be expected to write code which handles these aforementioned checks.
+This method can only be used from within the `Painting` class as it does no window bound checks nor negative value checks, so use it carefully.
+If you plan contributing to ConsolePaint and if you have to use the `Draw` method, you will be expected to write code which handles these aforementioned checks.
 
 Example code:
 ```boo
