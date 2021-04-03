@@ -75,7 +75,28 @@ public static void Main()
     Painting.DrawHorizontalLine(10, 0, 5, ConsoleColor.DarkBlue);
 }
 ```
+### DrawVerticalLine()
+DrawVerticalLine is a public method which has three unsigned 16-bit integers (short) and one ConsoleColor as parameters; posX, posY, length and color. The method will print a vertical line of brush characters down from the position (posX, posY). The length and color of the line are determined by the length and color parameters, respectively. The method makes a backup of the current foreground colour, so you don't need to worry about changing back to the previous colour. However, the cursor will have its position changed.
 
+DrawVerticalLine will crash the program in these cases:
+* If the length is a negative value, the method will throw a NegativeLengthException.
+* If either posX or posY are negative values, the method will throw a NegativeCoordinateException.
+* If either posY + length or posX are greater than Console.WindowHeight or Console.WindowWidth respectively, the method will throw a OutOfWindowBoundsException.
+
+Here is an example using DrawHorizontalLine in C#
+```cs
+using ConsolePaint;
+
+public static void Main()
+{
+    /* 
+        This will print 5 dark blue █ at (x: 10; y: 0) on the screen 
+        and the cursor's top value will increase to 5. 
+    */
+    Painting.DrawVerticalLine(10, 0, 5, ConsoleColor.DarkBlue);
+}
+```
+### DrawDiagonalLine()
 ## Methods for Project Contributors
 
 ### Draw()
