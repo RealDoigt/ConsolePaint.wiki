@@ -8,7 +8,6 @@ IColorText is an interface for coloured console text. Currently, it is inherited
 ## Methods
 
 ### Write()
-
 This method is expected to write the text content of the child class or struct to the console. It is the case for both ColorChar and ColorString. 
 
 Here is some example C# code
@@ -34,10 +33,9 @@ public static void Main()
     // This will print a rainbow "Hello, world!"
 }
 ```
+![](https://i.imgur.com/W9dLt0V.png)
 
 ### WriteLine()
-
-
 This method is expected to write the text content of the child class or struct to the console, then it should terminate the current line. It is the case for both ColorChar and ColorString.
 
 Here is some example C# code
@@ -72,3 +70,4 @@ public static void Main()
     */
 }
 ```
+![](https://i.imgur.com/8v9Eozn.png)
