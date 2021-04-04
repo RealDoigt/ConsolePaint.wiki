@@ -1,5 +1,5 @@
 # Painting
-Painting is a static class which offers several basic drawing functions as well as a few advanced ones. 
+`Painting` is a static class which offers several basic drawing functions as well as a few advanced ones. 
 This class is not very useful to a programmer looking for mostly prebaked stuff, however most of the functions in the library depend on this class; it is the foundation upon which the rest of the library stands.
 
 * [Brush](#brush)
@@ -147,6 +147,45 @@ public static void Main()
     // this will effectively display the animation forever at max speed.
 }
 ```
+## Advanced Drawing Methods
+The methods which follow deal with displaying images in the terminal window. Due to the limitations of the terminal when using .Net, some things may not go as smoothly as expected. For example, small images will appear larger in the console since individual pixels are not used to draw the picture, instead, characters are used. Characters tend to be twice as high as their width, so the image will most likely look distorted. Also, you can't predict how large the console's window size will be or which font your users will be using; those are indirect parameters which WILL affect the look of your application. Finally, draw speeds vary between updates and OS; Windows will generally be slow to draw, while Linux may be faster than expected.
+
+There are techniques you can use to work around these problems, which are discussed in their own article.
+
+### DrawImage()
+`DrawImage` is a public method which has a bitmap and two unsigned 16-bit integers (short) as parameters; `image`, `posX` and `posY`.
+`DrawImage` doesn't really do anything on its own; it itself is an overload of the actual method which will convert `image` to the limited 16 colours of the .Net console, then draws the resulting picture on the console window using the `brush` character. That picture will be drawn at the position(`posX`, `posY`). Be careful with the image size and position, you can easily go out of bounds with relatively small images; you may have to resize the image before displaying it in the console using this method.
+
+From calling this method, the program may crash:
+* If either `posX` or `posY` are negative values, a `NegativeCoordinateException` will be thrown.
+* If the image would be out of bounds, a `OutOfWindowBoundsException` will be thrown.
+
+Here is an example of using `DrawImage` in C#:
+```cs
+using ConsolePaint;
+
+public static void Main()
+{
+    Painting.DrawImage(new System.Drawing.Bitmap("rainbow wave.png"), 0, 0);
+    // The method will draw this picture: https://i.imgur.com/OR0pV9h.png 
+}
+```
+![](https://i.imgur.com/eLSeN95.png)
+ 
+### DrawDarkImage()
+`DrawDarkImage` works the same way as `DrawImage`, but the filter used is more tolerant and darker, which improves the contrast in very bright images which don't render too well on normal brightness. However, that usually comes at the cost of accuracy and details. For example, run the above example using `DrawDarkImage` instead, you will notice that the image looks much better, but it is also much darker:
+
+![](https://i.imgur.com/SMW77lo.png)
+
+The pros and cons of both methods are best seen in the Rick Roll in console experiments:
+* [With DrawImage()](https://www.youtube.com/watch?v=2IPb9W0e9eU)
+* [With DrawDarkImage()](https://www.youtube.com/watch?v=BBbS1gW6AZA)
+
+Close up shots and zooms such as the first frames on Rick's face look better with the normal method, but the high contrast of the darker method allows the viewer to more clearly identify what is happening in the later frames of the video where the brightness would be too high.
+
+### MakeMonochrome()
+### MakeDuochrome()
+### MakeComposite()
 
 ## Methods for Project Contributors
 
