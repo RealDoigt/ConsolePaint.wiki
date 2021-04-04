@@ -133,7 +133,7 @@ public static void Main()
 ![](https://i.imgur.com/Pyxn9Ot.png)
 
 ### DrawSpinningAnimation()
-`DrawSpinningAnimation` is a public method which has a func<bool> and an unsigned 32-bit integer (int); `expr`and `millisecondDelay`.
+`DrawSpinningAnimation` is a public method which has a func\<bool\> and an unsigned 32-bit integer (int) as parameters; `expr`and `millisecondDelay`.
 The method animates a spinning line at the current cursor location using the various slash and dash characters. This method's purpose is to show some kind of visible activity while the program is otherwise occupied doing something else. `expr` is expected to be a function which returns true if the animation should continue and false if it should end. `millisecondDelay` controls the speed of the animation; the lower the number is, the faster the animation is. If the value of `millisecondDelay` is lower than 0, the animation will not get anymore faster.
 
 Here is an example of using `DrawSpinningAnimation` in C#:
